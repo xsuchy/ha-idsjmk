@@ -34,9 +34,7 @@ Via **HACS** (automated install and updates):
 
 1. Open **HACS → Integrations → ⋮ → Custom repositories**.
 2. Add `https://github.com/xsuchy/ha-idsjmk` as an **Integration**.
-3. Find **IDSJMK** and click **Download**. HACS copies
-   `custom_components/idsjmk/` into your `config/custom_components/`
-   directory for you — and refreshes it automatically on later releases.
+3. Find **IDSJMK** and click **Download**. 
 4. Restart Home Assistant.
 
 ## Configuration
