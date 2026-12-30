@@ -31,7 +31,7 @@ async def async_setup_entry(
 
 
 class IdsjmkDelaySensor(CoordinatorEntity[IdsjmkDataUpdateCoordinator], SensorEntity):
-    """Delay (in minutes) of the next bus of a line heading to a given stop."""
+    """Delay (in minutes) of the next vehicle of a line heading to a given stop."""
 
     _attr_device_class = SensorDeviceClass.DURATION
     _attr_state_class = SensorStateClass.MEASUREMENT
@@ -46,7 +46,7 @@ class IdsjmkDelaySensor(CoordinatorEntity[IdsjmkDataUpdateCoordinator], SensorEn
         self._line = int(entry.data[CONF_LINE])
         self._stop_id = int(entry.data[CONF_STOP_ID])
         self._attr_unique_id = f"{self._line}_{self._stop_id}_delay"
-        self._attr_name = f"Bus {self._line} delay"
+        self._attr_name = f"Line {self._line} delay"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, str(self._line))},
             name=f"IDSJMK line {self._line}",

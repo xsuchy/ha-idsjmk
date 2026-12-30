@@ -1,7 +1,7 @@
 # IDSJMK — Home Assistant custom integration (HACS)
 
 A lightweight [Home Assistant](https://www.home-assistant.io/) custom integration that
-shows the real-time delay of buses/trams of the **IDSJMK** (Brno public transport)
+shows the real-time delay of vehicles of the **IDSJMK** (Brno public transport)
 heading to a stop you choose. It polls the public API at
 <https://www.idsjmk.cz/api/> directly from Home Assistant.
 
@@ -14,7 +14,7 @@ It replaces manual `rest` sensors like:
 
 ```yaml
 - platform: rest
-  name: Bus 402 Delay
+  name: Line 402 Delay
   resource: https://www.idsjmk.cz/api/traffic-state/line/402
   method: GET
   value_template: >
@@ -41,17 +41,17 @@ Via **HACS** (automated install and updates):
 
 1. **Settings → Devices & Services → Add Integration → IDSJMK**
 2. Enter the **line number** (e.g. `402`) — it is validated against the API.
-3. **Pick the bus stop from a dropdown of stop names** (e.g. *Brno, Nemocnice
+3. **Pick the stop from a dropdown of stop names** (e.g. *Brno, Nemocnice
    Bohunice*). The list is built from the stops the line's vehicles currently
    report — if your stop is missing, repeat this step at a different time when
    a vehicle is on the route. You can also type a stop ID directly, so there
    is no need to look up internal IDs like `293`.
 4. Repeat to watch more lines/stops — each combination creates its own sensor,
-   e.g. `sensor.bus_402_delay`.
+   e.g. `sensor.line_402_delay`.
 
 ## What you get
 
-- Sensor `sensor.bus_<line>_delay` — delay in **minutes** of the first vehicle
+- Sensor `sensor.line_<line>_delay` — delay in **minutes** of the first vehicle
   of the line heading to your stop (device class `duration`, unit `min`).
 - Attributes: `direction` (e.g. `402 → Brno, Nemocnice Bohunice`), stop name,
   car number, last stop, number of vehicles heading to the stop, line

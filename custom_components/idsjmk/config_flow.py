@@ -95,7 +95,7 @@ class IdsjmkConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_stop(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Step 2: pick the bus stop from a dropdown of stop names.
+        """Step 2: pick the stop from a dropdown of stop names.
 
         The dropdown is built from the stops the line's vehicles currently
         report; a stop ID can also be typed in directly (custom value).
@@ -129,7 +129,7 @@ class IdsjmkConfigFlow(ConfigFlow, domain=DOMAIN):
                 self._abort_if_unique_id_configured()
                 stop_name = self._stops.get(stop_id, {}).get("name", str(stop_id))
                 return self.async_create_entry(
-                    title=f"Bus {self._line} – {stop_name}",
+                    title=f"Line {self._line} – {stop_name}",
                     data={
                         CONF_LINE: self._line,
                         CONF_STOP_ID: stop_id,

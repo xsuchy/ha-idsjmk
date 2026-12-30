@@ -2,17 +2,17 @@
   "config": {
     "step": {
       "user": {
-        "title": "IDSJMK bus delay",
-        "description": "Enter the bus line number you want to watch (e.g. 402).",
+        "title": "IDSJMK line delay",
+        "description": "Enter the line number you want to watch (e.g. 402).",
         "data": {
           "line": "Line number (e.g. 402)"
         }
       },
       "stop": {
-        "title": "Choose the bus stop",
+        "title": "Choose the stop",
         "description": "Select the stop from the list. The list contains only the stops reported by the line's vehicles right now — if your stop is missing, repeat this step at a different time when a vehicle is on the route. You can also type a stop ID directly.",
         "data": {
-          "stop": "Bus stop"
+          "stop": "Stop"
         }
       }
     },
