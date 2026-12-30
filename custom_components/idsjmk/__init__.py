@@ -18,7 +18,7 @@ from .coordinator import IdsjmkDataUpdateCoordinator
 PLATFORMS = [Platform.SENSOR]
 
 
-def _remove_device_with_invalid_sw_version(hass: HomeAssistant, line: int) -> None:
+def _remove_device_with_invalid_sw_version(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Remove a stale IDSJMK device whose stored sw_version is not a valid version.
 
     HA's device registry raises AwesomeVersionCompareException when a new,
@@ -26,8 +26,9 @@ def _remove_device_with_invalid_sw_version(hass: HomeAssistant, line: int) -> No
     adding the sensor entity fail. Removing the poisoned entry lets the
     registry recreate the device cleanly (with name and sw_version).
     """
+    line = int(entry.data[CONF_LINE])
     registry = dr.async_get(hass)
-    device = registry.async_get_device_by_identifier((DOMAIN, str(line)))
+    device = registry.async_get_device_by_identifier((DOMAIN, str(line)), entry.entry_id)
     if device is None or device.sw_version is None:
         if device is not None:
             registry.async_remove_device(device.id)
@@ -45,7 +46,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     coordinator = IdsjmkDataUpdateCoordinator(hass, client, line)
     await coordinator.async_config_entry_first_refresh()
 
-    _remove_device_with_invalid_sw_version(hass, line)
+    _remove_device_with_invalid_sw_version(hass, entry)
 
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
 
