@@ -41,11 +41,13 @@ Via **HACS** (automated install and updates):
 
 1. **Settings → Devices & Services → Add Integration → IDSJMK**
 2. Enter the **line number** (e.g. `402`) — it is validated against the API.
-3. **Pick the stop from a dropdown of stop names** (e.g. *Brno, Nemocnice
-   Bohunice*). The list is built from the stops the line's vehicles currently
-   report — if your stop is missing, repeat this step at a different time when
-   a vehicle is on the route. You can also type a stop ID directly, so there
-   is no need to look up internal IDs like `293`.
+3. **Pick the direction explicitly** from a dropdown (e.g. *→ Brno, Nemocnice
+   Bohunice*). Each direction is identified by its destination stop, which is
+   also what the sensor matches vehicles on. The list contains only the
+   directions the line's vehicles currently report — if yours is missing,
+   repeat this step at a different time when a vehicle is on the route. You can
+   also type a stop ID directly, so there is no need to look up internal IDs
+   like `293`.
 4. Repeat to watch more lines/stops — each combination creates its own sensor,
    e.g. `sensor.line_402_delay`.
 

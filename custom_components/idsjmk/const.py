@@ -3,7 +3,7 @@
 DOMAIN = "idsjmk"
 
 CONF_LINE = "line"
-CONF_STOP = "stop"
+CONF_DIRECTION = "direction"
 CONF_STOP_ID = "stop_id"
 CONF_STOP_NAME = "stop_name"
 

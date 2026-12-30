@@ -8,21 +8,21 @@
           "line": "Line number (e.g. 402)"
         }
       },
-      "stop": {
-        "title": "Choose the stop",
-        "description": "Select the stop from the list. The list contains only the stops reported by the line's vehicles right now — if your stop is missing, repeat this step at a different time when a vehicle is on the route. You can also type a stop ID directly.",
+      "direction": {
+        "title": "Choose the direction",
+        "description": "Each direction of the line is identified by its destination stop, and vehicles are matched by that final stop. Pick the direction you want to watch (e.g. '→ Brno, Nemocnice Bohunice'). The list contains only the directions reported by the line's vehicles right now — if yours is missing, repeat this step at a different time when a vehicle is on the route. You can also type a stop ID directly.",
         "data": {
-          "stop": "Stop"
+          "direction": "Direction (destination stop)"
         }
       }
     },
     "error": {
       "cannot_connect": "Failed to connect to the IDSJMK API",
       "invalid_line": "Unknown line number",
-      "invalid_stop": "Unknown stop — pick one from the list or enter a valid stop ID"
+      "invalid_direction": "Unknown direction — pick one from the list or enter a valid stop ID"
     },
     "abort": {
-      "already_configured": "This line and stop combination is already configured"
+      "already_configured": "This line and direction combination is already configured"
     }
   }
 }

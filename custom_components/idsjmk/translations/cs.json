@@ -2,27 +2,27 @@
   "config": {
     "step": {
       "user": {
-        "title": "Zpoždění spoje IDSJMK",
+        "title": "Zpoždění linky IDSJMK",
         "description": "Zadejte číslo linky, kterou chcete sledovat (např. 402).",
         "data": {
           "line": "Číslo linky (např. 402)"
         }
       },
-      "stop": {
-        "title": "Vyberte zastávku",
-        "description": "Vyberte zastávku ze seznamu. Seznam obsahuje pouze zastávky, které právě hlásí vozidla linky — pokud vaše zastávka chybí, zkuste tento krok zopakovat v jinou dobu, kdy je vozidlo na trase. Můžete také zadat přímo ID zastávky.",
+      "direction": {
+        "title": "Vyberte směr",
+        "description": "Každý směr linky je určen cílovou zastávkou a vozidla se podle ní párují. Vyberte směr, který chcete sledovat (např. '→ Brno, Nemocnice Bohunice'). Seznam obsahuje pouze směry, které právě hlásí vozidla linky — pokud váš chybí, zkuste tento krok v jinou dobu, kdy je vozidlo na trase. Můžete také zadat přímo ID zastávky.",
         "data": {
-          "stop": "Zastávka"
+          "direction": "Směr (cílová zastávka)"
         }
       }
     },
     "error": {
       "cannot_connect": "Nepodařilo se připojit k API IDSJMK",
       "invalid_line": "Neznámé číslo linky",
-      "invalid_stop": "Neznámá zastávka — vyberte ze seznamu nebo zadejte platné ID zastávky"
+      "invalid_direction": "Neznámý směr — vyberte ze seznamu nebo zadejte platné ID zastávky"
     },
     "abort": {
-      "already_configured": "Tato kombinace linky a zastávky je již nastavena"
+      "already_configured": "Tato kombinace linky a směru je již nastavena"
     }
   }
 }

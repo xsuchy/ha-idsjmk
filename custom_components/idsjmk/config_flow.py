@@ -17,33 +17,32 @@ from homeassistant.helpers.selector import (
 )
 
 from .api import IdsjmkApiClient, IdsjmkApiError
-from .const import CONF_LINE, CONF_STOP, CONF_STOP_ID, CONF_STOP_NAME, DOMAIN
+from .const import CONF_DIRECTION, CONF_LINE, CONF_STOP_ID, CONF_STOP_NAME, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
 LINE_SCHEMA = vol.Schema({vol.Required(CONF_LINE): str})
 
 
-def _stops_from_line_state(state: dict[str, Any]) -> dict[int, dict[str, Any]]:
-    """Collect distinct stops (id -> {name, zone}) from a line's traffic state.
+def _directions_from_line_state(state: dict[str, Any]) -> dict[int, dict[str, Any]]:
+    """Collect the line's directions (id -> {name, zone}) from a traffic state.
 
-    Every car embeds its last stop and final stop, so the stops that can
-    actually be watched for a line are exactly the ones collected here.
+    A direction is identified by the destination (final stop) of a vehicle's
+    trip — the same field the sensor matches on.
     """
-    stops: dict[int, dict[str, Any]] = {}
+    directions: dict[int, dict[str, Any]] = {}
     for car in state.get("cars", []):
-        for key in ("finalStop", "lastStop"):
-            stop = car.get(key) or {}
-            stop_id = stop.get("id")
-            name = stop.get("fullName") or stop.get("chapsName")
-            if stop_id is not None and name:
-                stops.setdefault(stop_id, {"name": name, "zone": stop.get("zone")})
-    return stops
+        stop = car.get("finalStop") or {}
+        stop_id = stop.get("id")
+        name = stop.get("fullName") or stop.get("chapsName")
+        if stop_id is not None and name:
+            directions.setdefault(stop_id, {"name": name, "zone": stop.get("zone")})
+    return directions
 
 
-def _stop_label(stop: dict[str, Any]) -> str:
-    """Human-readable label for the stop dropdown."""
-    label = stop["name"]
+def _direction_label(stop: dict[str, Any]) -> str:
+    """Human-readable label for the direction dropdown."""
+    label = f"→ {stop['name']}"
     if stop.get("zone") is not None:
         label += f" (zone {stop['zone']})"
     return label
@@ -57,7 +56,7 @@ class IdsjmkConfigFlow(ConfigFlow, domain=DOMAIN):
     def __init__(self) -> None:
         """Initialize the config flow."""
         self._line: int | None = None
-        self._stops: dict[int, dict[str, Any]] = {}
+        self._directions: dict[int, dict[str, Any]] = {}
 
     async def _async_fetch_line_state(self, line: int) -> dict[str, Any]:
         """Fetch the traffic state of a line through the shared session."""
@@ -85,51 +84,52 @@ class IdsjmkConfigFlow(ConfigFlow, domain=DOMAIN):
                         errors[CONF_LINE] = "invalid_line"
                     else:
                         self._line = line
-                        self._stops = _stops_from_line_state(state)
-                        return await self.async_step_stop()
+                        self._directions = _directions_from_line_state(state)
+                        return await self.async_step_direction()
 
         return self.async_show_form(
             step_id="user", data_schema=LINE_SCHEMA, errors=errors
         )
 
-    async def async_step_stop(
+    async def async_step_direction(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Step 2: pick the stop from a dropdown of stop names.
+        """Step 2: explicitly pick the direction of the line.
 
-        The dropdown is built from the stops the line's vehicles currently
-        report; a stop ID can also be typed in directly (custom value).
+        Options are the destinations (final stops) reported by the line's
+        vehicles right now; a stop ID can also be typed in directly
+        (custom value).
         """
         errors: dict[str, str] = {}
         options = [
-            SelectOptionDict(value=str(stop_id), label=_stop_label(stop))
+            SelectOptionDict(value=str(stop_id), label=_direction_label(stop))
             for stop_id, stop in sorted(
-                self._stops.items(), key=lambda item: item[1]["name"].lower()
+                self._directions.items(), key=lambda item: item[1]["name"].lower()
             )
         ]
 
         if user_input is not None:
-            raw = str(user_input[CONF_STOP]).strip()
+            raw = str(user_input[CONF_DIRECTION]).strip().lstrip("→ ").strip()
             stop_id: int | None = None
             if raw.isdigit():
                 stop_id = int(raw)
             else:
                 matches = [
                     sid
-                    for sid, stop in self._stops.items()
+                    for sid, stop in self._directions.items()
                     if stop["name"].lower() == raw.lower()
                 ]
                 if matches:
                     stop_id = matches[0]
 
             if stop_id is None:
-                errors[CONF_STOP] = "invalid_stop"
+                errors[CONF_DIRECTION] = "invalid_direction"
             else:
                 await self.async_set_unique_id(f"{self._line}_{stop_id}")
                 self._abort_if_unique_id_configured()
-                stop_name = self._stops.get(stop_id, {}).get("name", str(stop_id))
+                stop_name = self._directions.get(stop_id, {}).get("name", str(stop_id))
                 return self.async_create_entry(
-                    title=f"Line {self._line} – {stop_name}",
+                    title=f"Line {self._line} → {stop_name}",
                     data={
                         CONF_LINE: self._line,
                         CONF_STOP_ID: stop_id,
@@ -137,9 +137,9 @@ class IdsjmkConfigFlow(ConfigFlow, domain=DOMAIN):
                     },
                 )
 
-        stop_schema = vol.Schema(
+        direction_schema = vol.Schema(
             {
-                vol.Required(CONF_STOP): SelectSelector(
+                vol.Required(CONF_DIRECTION): SelectSelector(
                     SelectSelectorConfig(
                         options=options,
                         custom_value=True,
@@ -149,5 +149,5 @@ class IdsjmkConfigFlow(ConfigFlow, domain=DOMAIN):
             }
         )
         return self.async_show_form(
-            step_id="stop", data_schema=stop_schema, errors=errors
+            step_id="direction", data_schema=direction_schema, errors=errors
         )
