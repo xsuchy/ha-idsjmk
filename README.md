@@ -30,7 +30,7 @@ It replaces manual `rest` sensors like:
 
 ## Installation
 
-Recommended — via **HACS** (fully automated install and updates):
+Via **HACS** (automated install and updates):
 
 1. Open **HACS → Integrations → ⋮ → Custom repositories**.
 2. Add `https://github.com/xsuchy/ha-idsjmk` as an **Integration**.
@@ -38,11 +38,6 @@ Recommended — via **HACS** (fully automated install and updates):
    `custom_components/idsjmk/` into your `config/custom_components/`
    directory for you — and refreshes it automatically on later releases.
 4. Restart Home Assistant.
-
-No HACS? Manual fallback only: copy `custom_components/idsjmk/` into your
-`config/custom_components/` directory yourself and restart. Home Assistant core
-has no built-in mechanism to fetch custom integrations from GitHub by itself —
-HACS is the automation layer that does it.
 
 ## Configuration
 
