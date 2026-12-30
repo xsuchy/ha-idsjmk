@@ -49,11 +49,13 @@ Via **HACS** (automated install and updates):
    (the destination is preselected). You can also type a stop ID directly, so
    there is no need to look up internal IDs like `293`.
 5. Repeat to watch more lines/directions/stops — each combination creates its
-   own sensor, e.g. `sensor.line_402_delay`.
+   own device ("IDSJMK line 402") with a `Delay` sensor,
+   e.g. `sensor.idsjmk_line_402_delay`.
 
 ## What you get
 
-- Sensor `sensor.line_<line>_delay` — delay in **minutes** of the first vehicle
+- Device "IDSJMK line `<line>`" with sensor `sensor.idsjmk_line_<line>_delay` —
+  delay in **minutes** of the first vehicle
   of the line heading to your stop (device class `duration`, unit `min`).
 - Attributes: `direction` (e.g. `402 → Brno, Nemocnice Bohunice`), stop name,
   car number, last stop, number of vehicles heading to the stop, line

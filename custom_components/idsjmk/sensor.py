@@ -39,6 +39,7 @@ class IdsjmkDelaySensor(CoordinatorEntity[IdsjmkDataUpdateCoordinator], SensorEn
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_native_unit_of_measurement = UnitOfTime.MINUTES
     _attr_icon = "mdi:bus-clock"
+    _attr_has_entity_name = True
 
     def __init__(
         self,
@@ -52,7 +53,7 @@ class IdsjmkDelaySensor(CoordinatorEntity[IdsjmkDataUpdateCoordinator], SensorEn
         self._stop_id = int(entry.data[CONF_STOP_ID])
         self._direction_name = entry.data.get(CONF_DIRECTION_NAME)
         self._attr_unique_id = f"{self._line}_{self._stop_id}_delay"
-        self._attr_name = f"Line {self._line} delay"
+        self._attr_name = "Delay"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, str(self._line))},
             name=f"IDSJMK line {self._line}",
