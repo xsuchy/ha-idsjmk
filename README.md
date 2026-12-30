@@ -59,3 +59,7 @@ Fully UI-based (config flow) — no YAML needed:
 
 Uses `GET https://www.idsjmk.cz/api/traffic-state/line/{line}` — see
 <https://www.idsjmk.cz/api/>.
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
