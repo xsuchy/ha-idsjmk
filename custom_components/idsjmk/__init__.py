@@ -27,7 +27,7 @@ def _remove_device_with_invalid_sw_version(hass: HomeAssistant, line: int) -> No
     registry recreate the device cleanly (with name and sw_version).
     """
     registry = dr.async_get(hass)
-    device = registry.async_get_device({(DOMAIN, str(line))}, set())
+    device = registry.async_get_device_by_identifier((DOMAIN, str(line)))
     if device is None or device.sw_version is None:
         if device is not None:
             registry.async_remove_device(device.id)
