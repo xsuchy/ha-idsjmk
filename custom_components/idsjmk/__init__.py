@@ -18,25 +18,29 @@ from .coordinator import IdsjmkDataUpdateCoordinator
 PLATFORMS = [Platform.SENSOR]
 
 
-def _remove_device_with_invalid_sw_version(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Remove a stale IDSJMK device whose stored sw_version is not a valid version.
+def _remove_device_with_invalid_sw_version(hass: HomeAssistant, line: int) -> None:
+    """Remove stale IDSJMK devices whose stored sw_version is not a valid version.
 
     HA's device registry raises AwesomeVersionCompareException when a new,
     valid sw_version is compared against an invalid stored one, which makes
-    adding the sensor entity fail. Removing the poisoned entry lets the
+    adding the sensor entity fail. The stale device may be orphaned (its old
+    config entry was deleted), so scan all devices by identifier rather than
+    scoping to the current entry. Removing the poisoned entry lets the
     registry recreate the device cleanly (with name and sw_version).
     """
-    line = int(entry.data[CONF_LINE])
     registry = dr.async_get(hass)
-    device = registry.async_get_device_by_identifier((DOMAIN, str(line)), entry.entry_id)
-    if device is None or device.sw_version is None:
-        if device is not None:
+    identifier = (DOMAIN, str(line))
+    for device in list(registry.devices.values()):
+        if identifier not in device.identifiers:
+            continue
+        sw_version = device.sw_version
+        if sw_version is None:
             registry.async_remove_device(device.id)
-        return
-    try:
-        AwesomeVersion(str(device.sw_version))
-    except AwesomeVersionException:
-        registry.async_remove_device(device.id)
+            continue
+        try:
+            AwesomeVersion(str(sw_version))
+        except AwesomeVersionException:
+            registry.async_remove_device(device.id)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -46,7 +50,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     coordinator = IdsjmkDataUpdateCoordinator(hass, client, line)
     await coordinator.async_config_entry_first_refresh()
 
-    _remove_device_with_invalid_sw_version(hass, entry)
+    _remove_device_with_invalid_sw_version(hass, line)
 
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
 
