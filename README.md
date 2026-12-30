@@ -3,8 +3,12 @@
 A lightweight [Home Assistant](https://www.home-assistant.io/) custom integration that
 shows the real-time delay of buses/trams of the **IDSJMK** (Brno public transport)
 heading to a stop you choose. It polls the public API at
-<https://www.idsjmk.cz/api/> directly from Home Assistant — **no Docker container,
-no extra services** required.
+<https://www.idsjmk.cz/api/> directly from Home Assistant.
+
+**Design goal: zero runtime dependencies.** The integration runs entirely inside
+Home Assistant — no Docker container, no extra services, no pip requirements, no
+sidecar. It only uses Home Assistant's built-in aiohttp session to call the public
+IDSJMK API.
 
 It replaces manual `rest` sensors like:
 
@@ -59,6 +63,14 @@ Fully UI-based (config flow) — no YAML needed:
 
 Uses `GET https://www.idsjmk.cz/api/traffic-state/line/{line}` — see
 <https://www.idsjmk.cz/api/>.
+
+## Need more than delays?
+
+This module is intentionally minimal. If you want a full GTFS-based solution —
+departure boards, live vehicle maps, stop-level detail, service alerts — take a
+look at [CooLajz/gtfs-hub-cz-sk](https://github.com/CooLajz/gtfs-hub-cz-sk),
+a richer Home Assistant project for Czech/Slovak public transport (note that it
+runs as a Docker container, unlike this integration).
 
 ## License
 
