@@ -3,7 +3,9 @@
 DOMAIN = "idsjmk"
 
 CONF_LINE = "line"
+CONF_STOP = "stop"
 CONF_STOP_ID = "stop_id"
+CONF_STOP_NAME = "stop_name"
 
 API_URL = "https://www.idsjmk.cz/api/traffic-state/line/{line}"
 

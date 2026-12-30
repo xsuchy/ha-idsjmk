@@ -38,12 +38,13 @@ Manual installation: copy `custom_components/idsjmk/` into your
 Fully UI-based (config flow) — no YAML needed:
 
 1. **Settings → Devices & Services → Add Integration → IDSJMK**
-2. Enter the **line number** (e.g. `402`) and the **bus stop ID** (e.g. `293`
-   for *Brno, Nemocnice Bohunice*).
-3. Repeat to watch more lines/stops — each combination creates its own sensor,
+2. Enter the **line number** (e.g. `402`) — it is validated against the API.
+3. **Pick the bus stop from a dropdown of stop names** (e.g. *Brno, Nemocnice
+   Bohunice*). The list is built from the stops the line's vehicles currently
+   report; you can also type a stop ID directly. No need to look up internal
+   IDs like `293`.
+4. Repeat to watch more lines/stops — each combination creates its own sensor,
    e.g. `sensor.bus_402_delay`.
-
-The line number is validated against the IDSJMK API when you add it.
 
 ## What you get
 
