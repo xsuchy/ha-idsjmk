@@ -14,6 +14,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.loader import async_get_integration
 from homeassistant.const import UnitOfTime
 
 from .const import CONF_LINE, CONF_STOP_ID, DOMAIN
@@ -27,7 +28,8 @@ async def async_setup_entry(
 ) -> None:
     """Set up the delay sensor for a config entry."""
     coordinator: IdsjmkDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities([IdsjmkDelaySensor(coordinator, entry)])
+    integration = await async_get_integration(hass, DOMAIN)
+    async_add_entities([IdsjmkDelaySensor(coordinator, entry, integration.version)])
 
 
 class IdsjmkDelaySensor(CoordinatorEntity[IdsjmkDataUpdateCoordinator], SensorEntity):
@@ -39,7 +41,10 @@ class IdsjmkDelaySensor(CoordinatorEntity[IdsjmkDataUpdateCoordinator], SensorEn
     _attr_icon = "mdi:bus-clock"
 
     def __init__(
-        self, coordinator: IdsjmkDataUpdateCoordinator, entry: ConfigEntry
+        self,
+        coordinator: IdsjmkDataUpdateCoordinator,
+        entry: ConfigEntry,
+        version: str,
     ) -> None:
         """Initialize the sensor."""
         super().__init__(coordinator)
@@ -51,6 +56,7 @@ class IdsjmkDelaySensor(CoordinatorEntity[IdsjmkDataUpdateCoordinator], SensorEn
             identifiers={(DOMAIN, str(self._line))},
             name=f"IDSJMK line {self._line}",
             manufacturer="IDSJMK",
+            sw_version=version,
         )
 
     def _matching_cars(self) -> list[dict[str, Any]]:
