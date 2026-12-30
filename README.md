@@ -52,8 +52,9 @@ Via **HACS** (automated install and updates):
 
 - Sensor `sensor.bus_<line>_delay` — delay in **minutes** of the first vehicle
   of the line heading to your stop (device class `duration`, unit `min`).
-- Attributes: stop name, car number, last stop, number of vehicles heading to
-  the stop, line average/median delay and line status color.
+- Attributes: `direction` (e.g. `402 → Brno, Nemocnice Bohunice`), stop name,
+  car number, last stop, number of vehicles heading to the stop, line
+  average/median delay and line status color.
 - Polling interval: **60 s** (same as the original REST sensors).
 - If no vehicle is currently heading to the stop, the sensor state is `unknown`.
 

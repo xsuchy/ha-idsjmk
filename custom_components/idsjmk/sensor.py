@@ -75,9 +75,14 @@ class IdsjmkDelaySensor(CoordinatorEntity[IdsjmkDataUpdateCoordinator], SensorEn
         data = self.coordinator.data or {}
         cars = self._matching_cars()
         car = cars[0] if cars else {}
+        direction = None
+        if car:
+            destination = car.get("finalStop", {}).get("fullName")
+            direction = f"{data.get('lineName', self._line)} → {destination}"
         return {
             "line": self._line,
             "stop_id": self._stop_id,
+            "direction": direction,
             "stop_name": car.get("finalStop", {}).get("fullName"),
             "car_number": car.get("carNum"),
             "last_stop": car.get("lastStop", {}).get("fullName"),
