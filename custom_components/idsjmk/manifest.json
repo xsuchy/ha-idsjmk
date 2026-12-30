@@ -1,0 +1,11 @@
+{
+  "domain": "idsjmk",
+  "name": "IDSJMK",
+  "codeowners": ["@msuchy"],
+  "config_flow": true,
+  "documentation": "https://github.com/msuchy/ha-idsjmk",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/msuchy/ha-idsjmk/issues",
+  "version": "1.0.0"
+}

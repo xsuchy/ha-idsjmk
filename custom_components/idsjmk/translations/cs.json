@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Zpoždění spoje IDSJMK",
+        "description": "Zadejte číslo linky a ID zastávky, kterou chcete sledovat. ID zastávky je interní identifikátor používaný idsjmk.cz (například 293 pro Brno, Nemocnice Bohunice).",
+        "data": {
+          "line": "Číslo linky (např. 402)",
+          "stop_id": "ID zastávky (např. 293)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nepodařilo se připojit k API IDSJMK",
+      "invalid_line": "Neznámé číslo linky"
+    },
+    "abort": {
+      "already_configured": "Tato kombinace linky a zastávky je již nastavena"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "IDSJMK bus delay",
+        "description": "Enter the bus line number and the ID of the stop you want to watch. The stop ID is the internal ID used by idsjmk.cz (for example 293 for Brno, Nemocnice Bohunice).",
+        "data": {
+          "line": "Line number (e.g. 402)",
+          "stop_id": "Bus stop ID (e.g. 293)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the IDSJMK API",
+      "invalid_line": "Unknown line number"
+    },
+    "abort": {
+      "already_configured": "This line and stop combination is already configured"
+    }
+  }
+}
