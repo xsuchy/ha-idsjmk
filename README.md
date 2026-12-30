@@ -31,7 +31,7 @@ It replaces manual `rest` sensors like:
 ## Installation (HACS)
 
 1. Open **HACS → Integrations → ⋮ → Custom repositories**.
-2. Add `https://github.com/msuchy/ha-idsjmk` as an **Integration**.
+2. Add `https://github.com/xsuchy/ha-idsjmk` as an **Integration**.
 3. Install **IDSJMK** and restart Home Assistant.
 
 Manual installation: copy `custom_components/idsjmk/` into your
