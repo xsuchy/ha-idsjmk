@@ -39,8 +39,6 @@ Via **HACS** (automated install and updates):
 
 ## Configuration
 
-Fully UI-based (config flow) — no YAML needed:
-
 1. **Settings → Devices & Services → Add Integration → IDSJMK**
 2. Enter the **line number** (e.g. `402`) — it is validated against the API.
 3. **Pick the bus stop from a dropdown of stop names** (e.g. *Brno, Nemocnice
