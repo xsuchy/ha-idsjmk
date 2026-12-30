@@ -17,7 +17,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.loader import async_get_integration
 from homeassistant.const import UnitOfTime
 
-from .const import CONF_LINE, CONF_STOP_ID, DOMAIN
+from .const import CONF_DIRECTION_NAME, CONF_LINE, CONF_STOP_ID, DOMAIN
 from .coordinator import IdsjmkDataUpdateCoordinator
 
 
@@ -50,6 +50,7 @@ class IdsjmkDelaySensor(CoordinatorEntity[IdsjmkDataUpdateCoordinator], SensorEn
         super().__init__(coordinator)
         self._line = int(entry.data[CONF_LINE])
         self._stop_id = int(entry.data[CONF_STOP_ID])
+        self._direction_name = entry.data.get(CONF_DIRECTION_NAME)
         self._attr_unique_id = f"{self._line}_{self._stop_id}_delay"
         self._attr_name = f"Line {self._line} delay"
         self._attr_device_info = DeviceInfo(
@@ -89,6 +90,7 @@ class IdsjmkDelaySensor(CoordinatorEntity[IdsjmkDataUpdateCoordinator], SensorEn
             "line": self._line,
             "stop_id": self._stop_id,
             "direction": direction,
+            "direction_name": self._direction_name,
             "stop_name": car.get("finalStop", {}).get("fullName"),
             "car_number": car.get("carNum"),
             "last_stop": car.get("lastStop", {}).get("fullName"),

@@ -10,19 +10,27 @@
       },
       "direction": {
         "title": "Vyberte směr",
-        "description": "Každý směr linky je určen cílovou zastávkou a vozidla se podle ní párují. Vyberte směr, který chcete sledovat (např. '→ Brno, Nemocnice Bohunice'). Seznam obsahuje pouze směry, které právě hlásí vozidla linky — pokud váš chybí, zkuste tento krok v jinou dobu, kdy je vozidlo na trase. Můžete také zadat přímo ID zastávky.",
+        "description": "Každý směr linky je určen cílovou zastávkou. Vyberte směr, který chcete sledovat (např. '→ Brno, Nemocnice Bohunice'). Seznam obsahuje pouze směry, které právě hlásí vozidla linky — pokud váš chybí, zkuste tento krok v jinou dobu, kdy je vozidlo na trase. Můžete také zadat přímo ID zastávky.",
         "data": {
           "direction": "Směr (cílová zastávka)"
+        }
+      },
+      "stop": {
+        "title": "Vyberte zastávku",
+        "description": "Vyberte zastávku ze seznamu zastávek, které hlásí vozidla ve zvoleném směru (cíl je předvybrán). Pokud vaše zastávka chybí, zkuste to v jinou dobu, kdy je vozidlo na trase. Můžete také zadat přímo ID zastávky.",
+        "data": {
+          "stop": "Zastávka"
         }
       }
     },
     "error": {
       "cannot_connect": "Nepodařilo se připojit k API IDSJMK",
       "invalid_line": "Neznámé číslo linky",
-      "invalid_direction": "Neznámý směr — vyberte ze seznamu nebo zadejte platné ID zastávky"
+      "invalid_direction": "Neznámý směr — vyberte ze seznamu nebo zadejte platné ID zastávky",
+      "invalid_stop": "Neznámá zastávka — vyberte ze seznamu nebo zadejte platné ID zastávky"
     },
     "abort": {
-      "already_configured": "Tato kombinace linky a směru je již nastavena"
+      "already_configured": "Tato kombinace linky a zastávky je již nastavena"
     }
   }
 }
