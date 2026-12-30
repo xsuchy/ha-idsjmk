@@ -10,7 +10,7 @@
       },
       "stop": {
         "title": "Choose the bus stop",
-        "description": "Select the stop from the list. The list contains the stops reported by the line's vehicles right now; you can also type a stop ID directly.",
+        "description": "Select the stop from the list. The list contains only the stops reported by the line's vehicles right now — if your stop is missing, repeat this step at a different time when a vehicle is on the route. You can also type a stop ID directly.",
         "data": {
           "stop": "Bus stop"
         }

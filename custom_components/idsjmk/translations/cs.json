@@ -10,7 +10,7 @@
       },
       "stop": {
         "title": "Vyberte zastávku",
-        "description": "Vyberte zastávku ze seznamu. Seznam obsahuje zastávky, které právě hlásí vozidla linky; můžete také zadat přímo ID zastávky.",
+        "description": "Vyberte zastávku ze seznamu. Seznam obsahuje pouze zastávky, které právě hlásí vozidla linky — pokud vaše zastávka chybí, zkuste tento krok zopakovat v jinou dobu, kdy je vozidlo na trase. Můžete také zadat přímo ID zastávky.",
         "data": {
           "stop": "Zastávka"
         }

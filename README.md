@@ -43,8 +43,9 @@ Via **HACS** (automated install and updates):
 2. Enter the **line number** (e.g. `402`) — it is validated against the API.
 3. **Pick the bus stop from a dropdown of stop names** (e.g. *Brno, Nemocnice
    Bohunice*). The list is built from the stops the line's vehicles currently
-   report; you can also type a stop ID directly. No need to look up internal
-   IDs like `293`.
+   report — if your stop is missing, repeat this step at a different time when
+   a vehicle is on the route. You can also type a stop ID directly, so there
+   is no need to look up internal IDs like `293`.
 4. Repeat to watch more lines/stops — each combination creates its own sensor,
    e.g. `sensor.bus_402_delay`.
 
